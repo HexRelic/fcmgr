@@ -1,0 +1,15 @@
+[Unit]
+Description=Firecracker microVM %i (fcmgr)
+Documentation=file:///usr/share/doc/firecracker-manager/README.md
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/fcmgr start %i
+ExecStop=/usr/bin/fcmgr stop %i
+# The first start of a desktop VM installs its packages, which takes a while.
+TimeoutStartSec=infinity
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

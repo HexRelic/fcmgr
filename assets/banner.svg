@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 320" width="1080" height="320"><defs>
+  <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eed49f"/><stop offset=".55" stop-color="#f5a97f"/>
+    <stop offset="1" stop-color="#ed8796"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#363a4f"/><stop offset="1" stop-color="#24273a"/></linearGradient>
+  <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f5a97f"/><stop offset="1" stop-color="#ed8796"/></linearGradient>
+<linearGradient id="page" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e2030"/><stop offset="1" stop-color="#181926"/></linearGradient></defs>
+<rect width="1080" height="320" rx="28" fill="url(#page)"/>
+<g transform="translate(64 52) scale(.84375)"><rect width="256" height="256" rx="56" fill="url(#bg)"/><rect x="32" y="48" width="192" height="160" rx="22" fill="#1e2030" stroke="#494d64" stroke-width="4"/><path d="M32 70 a22 22 0 0 1 22 -22 h148 a22 22 0 0 1 22 22 v14 h-192 z" fill="#363a4f"/><circle cx="56" cy="67" r="6" fill="#ed8796"/><circle cx="76" cy="67" r="6" fill="#eed49f"/><circle cx="96" cy="67" r="6" fill="#a6da95"/><rect x="52" y="104" width="96" height="22" rx="11" fill="#8aadf4"/><rect x="52" y="136" width="128" height="22" rx="11" fill="#494d64"/><rect x="52" y="168" width="72" height="22" rx="11" fill="url(#hot)"/><g transform="translate(132 146) scale(0.33)"><path d="M50 0 C58 22 82 40 88 66 C96 100 78 132 50 140 C22 132 4 104 12 72 C16 54 30 46 34 26 C41 38 44 46 46 54 C51 36 47 16 50 0 Z" fill="url(#fire)"/><path d="M50 72 C58 86 70 94 68 112 C66 127 58 134 50 136 C42 134 32 126 32 112 C32 98 44 90 50 72 Z" fill="#eed49f" opacity=".9"/></g></g>
+<text x="332" y="148" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="92" font-weight="700" fill="#cad3f5">fcmgr</text>
+<text x="332" y="200" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="28" fill="#a5adcb">Firecracker microVMs from your terminal</text>
+<text x="332" y="267" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="25" fill="#8aadf4">$ <tspan fill="#cad3f5">fcmgr create dev &amp;&amp; fcmgr start dev</tspan></text>
+
+</svg>

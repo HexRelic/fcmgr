@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+case "$1" in
+  configure)
+    if [ -e /usr/local/bin/fcmgr ]; then
+      echo 'WARNING: /usr/local/bin/fcmgr may shadow /usr/bin/fcmgr. Check: type -a fcmgr' >&2
+    fi
+    echo 'Firecracker Manager is rootless-only: run fcmgr tui as your normal user.' >&2
+    ;;
+esac
+exit 0

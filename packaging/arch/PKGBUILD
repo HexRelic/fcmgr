@@ -1,0 +1,39 @@
+# Maintainer: HexRelic (https://github.com/HexRelic)
+pkgname=firecracker-manager
+pkgver=0.8.0
+pkgrel=1
+pkgdesc='Local Firecracker microVM TUI and CLI (experimental)'
+arch=('any')
+license=('MIT')
+# This manager is separate from the Firecracker project (https://firecracker-microvm.github.io).
+url='https://github.com/HexRelic/fcmgr'
+depends=('python>=3.11' 'fakeroot' 'squashfs-tools' 'e2fsprogs' 'slirp4netns' 'iproute2'
+         'iptables' 'openssh' 'ca-certificates' 'util-linux' 'procps-ng')
+optdepends=('tigervnc: graphical VNC viewer for local desktop access'
+            'zstd: faster and smaller VM exports')
+install=firecracker-manager.install
+source=("${pkgname}-${pkgver}.tar.gz")
+sha256sums=('b61d7e6df0ad14d035ff5251651c9d3619f1ee4f12a08e868ad24bf19f6ed6de')
+
+package() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    install -Dm0755 packaging/fcmgr-launcher "${pkgdir}/usr/bin/fcmgr"
+    install -Dm0755 fcmgr.py "${pkgdir}/usr/lib/firecracker-manager/fcmgr.py"
+    local f
+    for f in fcmgr/*.py; do
+        install -Dm0644 "${f}" "${pkgdir}/usr/lib/firecracker-manager/${f}"
+    done
+    # fcmgr/legal.py reads the licence and the legal documents from next to the code
+    install -Dm0644 LICENSE "${pkgdir}/usr/lib/firecracker-manager/LICENSE"
+    for f in docs/legal/*.md docs/legal/licenses/*.txt; do
+        install -Dm0644 "${f}" "${pkgdir}/usr/lib/firecracker-manager/${f}"
+    done
+    install -Dm0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm0644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+    install -Dm0644 ARCHITECTURE.md "${pkgdir}/usr/share/doc/${pkgname}/ARCHITECTURE.md"
+    for f in SECURITY.md docs/*.md; do
+        install -Dm0644 "${f}" "${pkgdir}/usr/share/doc/${pkgname}/${f}"
+    done
+    install -Dm0644 packaging/systemd/fcmgr@.service "${pkgdir}/usr/lib/systemd/user/fcmgr@.service"
+    install -Dm0644 packaging/debian/copyright "${pkgdir}/usr/share/doc/${pkgname}/copyright"
+}

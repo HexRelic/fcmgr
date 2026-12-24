@@ -1,0 +1,15 @@
+The fcmgr icon (fcmgr.svg and the fcmgr-*.png renderings in this directory), and the
+banner, social preview and website cards made from it (banner.svg, banner.png,
+social-preview.png, website-card-light.svg, website-card-dark.svg)
+
+Copyright (c) 2026 HexRelic. All rights reserved.
+
+These files are NOT covered by the MIT licence in the repository's LICENSE file.
+
+You may display them, unmodified, to refer to the fcmgr project itself: in articles,
+talks, package listings, documentation and links pointing to it. Unmodified fcmgr
+releases may ship them.
+
+Any other use, including use as the icon of a fork, another project, product or
+service, or in modified form, needs written permission from HexRelic.
+See TRADEMARKS.md in the repository root.

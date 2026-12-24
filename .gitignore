@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# build output of packaging/build_native.py
+dist/
+packaging/arch/firecracker-manager-*.tar.gz
+*.deb
+*.pkg.tar.zst
+*.tgz
+*.zip
+
+# editors
+.vscode/
+.idea/
+*.swp

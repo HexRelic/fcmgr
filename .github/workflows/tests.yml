@@ -1,0 +1,25 @@
+# The test suite, on every push and pull request.
+# The tests need neither KVM nor the network. Tests for a tool or kernel feature the runner lacks are skipped.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tools the tests use
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends e2fsprogs openssh-client zstd
+      - name: Tests
+        run: python3 -m unittest discover -s tests

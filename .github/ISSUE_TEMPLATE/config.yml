@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/HexRelic/fcmgr/security/advisories/new
+    about: Please report vulnerabilities privately here, not in a public issue. SECURITY.md says what counts as one.
+  - name: Privacy or legal request
+    url: https://github.com/HexRelic/fcmgr/blob/main/docs/legal/notice.en.md
+    about: The legal notice has the private contact address. Please don't put personal data in an issue.

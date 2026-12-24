@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+# User-owned VM data under ~/.local/share/fcmgr is intentionally preserved.
+exit 0
